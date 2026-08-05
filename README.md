@@ -83,6 +83,3 @@ The UI reflects the DJSCE ECELL brand — deep orange and yellow gradients, plus
 
 ---
 
-## License
-
-_Add a license here (e.g., MIT) if this is going on a public repo._
