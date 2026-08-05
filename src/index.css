@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-orange-deep: #ea580c;
+  --primary-orange-light: #f97316;
+  --accent-yellow: #fcd34d;
+  --bg-light-yellow: #fef3c7;
+  --primary-gradient: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  --secondary-gradient: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --text-on-accent: #ffffff;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+  --box-shadow-hover: 0 15px 30px rgba(0,0,0,0.1);
+  --transition-short: 0.2s;
+  --transition-medium: 0.5s;
+  --transition-long: 0.8s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--surface);
+  color: var(--text-main);
+  background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/1999/xlink" viewBox="0 0 100 100"%3E%3Cpath d="M0,0L100,0L100,100L0,100L0,0Z" fill="%23fef3c7" opacity="0.05"%3E%3C/path%3E%3Cpath d="M0,0L100,100L0,100L0,0Z" fill="%23fcd34d" opacity="0.05"%3E%3C/path%3E%3C/svg%3E');
+}
+
+.app-layout {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ------------------------
+   Header & Logo
+------------------------ */
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeInDown 0.8s ease forwards;
+}
+
+.header-logo {
+  display: block;
+  margin: 0 auto 1.5rem;
+  max-width: 180px;
+  height: auto;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin: 0 0 0.75rem;
+  position: relative;
+  display: inline-block;
+}
+
+.header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 15%;
+  width: 70%;
+  height: 4px;
+  background: var(--primary-gradient);
+  border-radius: 2px;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 1.5rem auto 0;
+  line-height: 1.6;
+}
+
+/* ------------------------
+   Global Cards
+------------------------ */
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+  transition: all var(--transition-short) ease;
+}
+
+.card:hover {
+  box-shadow: var(--box-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.card h2 {
+  margin: 0 0 2rem;
+  color: var(--primary-orange-deep);
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+/* ------------------------
+   Form & Inputs
+------------------------ */
+.form-container h2 {
+  border-bottom: 2px solid var(--accent-yellow);
+  padding-bottom: 1rem;
+  display: inline-block;
+  opacity: 0;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  opacity: 0;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* Staggered Form Animations */
+.form-container .input-group:nth-of-type(1) { animation-delay: 0.1s; }
+.form-container .input-group:nth-of-type(2) { animation-delay: 0.2s; }
+.form-container .input-group:nth-of-type(3) { animation-delay: 0.3s; }
+.form-container .input-group:nth-of-type(4) { animation-delay: 0.4s; }
+.form-container button[type="submit"] {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.input-group input {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all var(--transition-short) ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--primary-orange-light);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+
+/* Fixes default browser autofill colors */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: var(--text-main) !important;
+}
+
+/* ------------------------
+   Buttons & Ripples
+------------------------ */
+button {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  font-size: 1.05rem;
+  transition: all var(--transition-medium) ease;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.primary-btn {
+  background: var(--primary-gradient);
+  color: var(--text-on-accent);
+  width: 100%;
+}
+
+.primary-btn:hover:not(:disabled) { 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+}
+
+.secondary-btn {
+  background: var(--secondary-gradient);
+  color: var(--primary-orange-deep);
+  border: 1px solid var(--border);
+}
+
+.secondary-btn:hover:not(:disabled) { 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(252, 211, 77, 0.4);
+}
+
+.button-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple var(--transition-medium) linear;
+  pointer-events: none;
+}
+
+/* ------------------------
+   Question Cards & Staggering
+------------------------ */
+.questions-container h2 {
+  margin-bottom: 2.5rem;
+  font-size: 1.8rem;
+  color: var(--primary-orange-deep);
+  opacity: 0;
+  animation: fadeInLeft var(--transition-medium) ease forwards;
+}
+
+.question-card {
+  padding: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all var(--transition-medium) ease;
+  position: relative;
+}
+
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  width: 4px;
+  height: 2.5rem;
+  background: var(--primary-gradient);
+  border-radius: 0 2px 2px 0;
+}
+
+.question-card.card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-stagger-1 { transition-delay: 0.1s; }
+.card-stagger-2 { transition-delay: 0.2s; }
+.card-stagger-3 { transition-delay: 0.3s; }
+.card-stagger-4 { transition-delay: 0.4s; }
+.card-stagger-5 { transition-delay: 0.5s; }
+
+.question-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+  padding-left: 1rem;
+}
+
+/* ------------------------
+   Answers
+------------------------ */
+.answer-box {
+  margin-top: 1.5rem;
+  padding: 0 1.5rem;
+  border-left: 4px solid var(--accent-yellow);
+  background: var(--bg-light-yellow);
+  line-height: 1.8;
+  border-radius: 0 8px 8px 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all var(--transition-long) ease-out;
+}
+
+.answer-box.answer-visible {
+  max-height: 500px;
+  opacity: 1;
+  padding: 1.5rem;
+}
+
+.answer-box strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--primary-orange-deep);
+  font-weight: 600;
+}
+
+/* ------------------------
+   Animations Keyframes
+------------------------ */
+@keyframes fadeInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
